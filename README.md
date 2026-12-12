@@ -15,7 +15,7 @@ Python 3 + Pillow. **No game data included:** bring your own copy of each game.
 
 ## For humans
 
-**Games:** Bard's Tale I–III, Dragon Wars, Wasteland, Might and Magic I/III/IV/V, Wizardry I/II/8,
+**Games:** Bard's Tale I–III, Dragon Wars, Wasteland, Might and Magic I–V, Wizardry I/II/8,
 Realms of Arkania 1–3, Dungeons of Dredmor, Doom 2 (DOS, Amiga and Mac versions, see the
 [full table](#quick-map-game--file--decoder)).
 
@@ -71,6 +71,7 @@ other than the README examples in `docs/img/`.
 | Dragon Wars (Amiga) | `data1`–`data6`, `title.pic` | `dw_amiga` | animated + title |
 | Wasteland (DOS EGA) | `ALLPICS1`/`ALLPICS2` | `wl_allpics` (kayahr docs) | animated |
 | Might and Magic IV/V (DOS) | `XEEN.CC`, `DARK.CC`, `INTRO.CC` | `cclist` + `xeensprite` | 128 monsters, shops, titles |
+| Might and Magic II (DOS) | `MONSTERS.16` | `mm2_monsters` (LZW + nibble RLE) | 58 pictures + animation patches |
 | Might and Magic III (DOS) | `MM3.CC` | `cclist` + `mm3lzhuf` + `mm3sprite` | title + 6 bosses; regular monsters not located |
 | Might and Magic I (Mac) | resource fork, `PICT` | `rsrc` + `pict1` | 159 pictures + title |
 | Bard's Tale I (Mac) | resource fork + `Data/Start` | `rsrc` + `bt_bigpic.chunk` + PackBits | 63 pictures + title |

@@ -174,6 +174,21 @@ overlays are composited at the ScummVM `locations.cpp` `drawAnim` positions (vie
 - Extract with `unar -k visible` (which gives AppleDouble `.rsrc` files); `rsrc.fork()` unwraps them
   (magic 00051607, entry id 2).
 
+### 2.8 Might and Magic II (DOS) `MONSTERS.16` — `mm2_monsters` (58/59 verified 2026-12-11)
+- 75 × u32 LE offsets; 0 = unused slot (59 used). Entry = u16 LE unpacked size, u16 0, then **LZW**
+  (LSB-first, 9–12-bit codes, 256 clear, 257 end, first free code 258, no early width change).
+  Verified by consumption: every entry unpacks to exactly its stored size.
+- Unpacked: u16 LE offset table (first value = table size in bytes). Section 0 = u16 list, probably the
+  animation script (**not decoded**: the GIFs ping-pong through the patches instead). Section 1 = base
+  picture, sections 2.. = 1–4 animation patches (eyes, legs, weapon arm).
+- Picture = x, y, w, **h−1** bytes, then run-length bytes: high nibble = run−1, low nibble = EGA colour.
+  Base = 84×87 at (0,0). Colour 5 (magenta) = background/transparent. Each patch replaces a region of
+  the base on its own (not cumulative).
+- Includes NPCs, shopkeepers and treasure chests as well as monsters. Slot 68 has another layout
+  (table starts `03 00 14 00 …`), not decoded. Found from scratch: the MM1 `ScreenDecoder` (ScummVM) is
+  2-bpp RLE with marker 0x7B, a different scheme. The other `*.16` files (walls, towns, `MASTER`,
+  `ENDGAME`) are not tried yet; Mac/Amiga/C64 MM2 not tried (see PRIOR-ART).
+
 ## 3. Mac 1-bit: Bard's Tale I Mac, Wizardry I/II Mac
 - **BT1 Mac** (`mac_bt1.py`):
   - `Data/images` (and the `bigpic` neighbours) = u32 BE offset table of 63 BT chunks → skip u16 →

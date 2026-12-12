@@ -18,3 +18,12 @@
 
 No single reference covering the Interplay Amiga picture formats existed when this was written. That's
 the main reason for this repository.
+
+## Might and Magic II (not decoded yet; notes 2026-12-11)
+- No published write-up of MM2's picture formats found (searched 2026-12-11).
+- Nearest relative: ScummVM MM1 engine, `engines/mm/mm1/data/monsters.cpp` + `gfx/screen_decoder.cpp`
+  (GPL): MM1 DOS `MONPIX.DTA` = index, then per picture a 2-byte header and `ScreenDecoder` data → 104×96.
+- DOS `MONSTERS.16` (168,257 bytes) starts with 75 u32 LE offsets (first = 0x12C = table size), so
+  probably 75 pictures; also `*.16` wall/town sets, `MASTER.16`, `ENDGAME.16`.
+- Mac "Might and Magic II Color" resource fork: 75 `Sqnc`, 213 `FRMS`, 83 `LZpp`, 256 `MOND`, 3 `PICT`:
+  possibly animated monsters (Sqnc = sequences of FRMS frames?), compression unknown (`LZpp`).
