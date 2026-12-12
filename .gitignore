@@ -1,0 +1,10 @@
+__pycache__/
+*.png
+*.gif
+*.adf
+*.ipf
+out/
+
+# README example images
+!docs/img/*.gif
+!docs/img/*.png
